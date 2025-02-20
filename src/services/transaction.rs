@@ -45,8 +45,10 @@ impl TransactionService {
                 Uuid::parse_str(&request.from_wallet_id.to_string())
                     .map_err(|_| AppError::Validation("Invalid sender wallet ID".into()))?,
             ),
-            Uuid::parse_str(&request.to_wallet_id.to_string())
-                .map_err(|_| AppError::Validation("Invalid recipient wallet ID".into()))?,
+            Some(
+                Uuid::parse_str(&request.to_wallet_id.to_string())
+                    .map_err(|_| AppError::Validation("Invalid recipient wallet ID".into()))?,
+            ),
             request.amount,
             request.currency,
             "TRANSFER".to_string(),

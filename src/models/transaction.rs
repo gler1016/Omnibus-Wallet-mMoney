@@ -8,7 +8,7 @@ use uuid::Uuid;
 pub struct Transaction {
     pub id: Uuid,
     pub from_wallet_id: Option<Uuid>,
-    pub to_wallet_id: Uuid,
+    pub to_wallet_id: Option<Uuid>,
     pub amount: i64,
     pub currency: String,
     pub transaction_type: String,
@@ -78,7 +78,7 @@ pub struct AuditLog {
 impl Transaction {
     pub fn new(
         from_wallet_id: Option<Uuid>,
-        to_wallet_id: Uuid,
+        to_wallet_id: Option<Uuid>,
         amount: i64,
         currency: String,
         transaction_type: String,

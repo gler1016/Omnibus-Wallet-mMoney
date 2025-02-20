@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS blockchain_wallets (
 CREATE TABLE IF NOT EXISTS transactions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     from_wallet_id UUID NULL REFERENCES wallets(id),
-    to_wallet_id UUID REFERENCES wallets(id) NOT NULL,
+    to_wallet_id UUID REFERENCES NULL wallets(id),
     amount BIGINT NOT NULL,
     currency VARCHAR(10) NOT NULL,
     transaction_type VARCHAR(20) NOT NULL,
