@@ -3,7 +3,6 @@ use serde::Deserialize;
 #[derive(Debug, Deserialize, Clone)]
 pub struct Config {
     pub database_url: String,
-    pub rmq_url: String,
     pub port: u16,
     pub encryption_key: String,
     pub blockchain_config: BlockchainConfig,
@@ -19,7 +18,6 @@ impl Config {
     pub fn init() -> Self {
         Self {
             database_url: std::env::var("DATABASE_URL").expect("DATABASE_URL must be set"),
-            rmq_url: std::env::var("RMQ_URL").expect("RMQ_URL must be set"),
             port: std::env::var("PORT")
                 .unwrap_or_else(|_| "3000".to_string())
                 .parse()

@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS blockchain_wallets (
 -- Transactions table
 CREATE TABLE IF NOT EXISTS transactions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    from_wallet_id UUID REFERENCES wallets(id)  NOT NULL,
+    from_wallet_id UUID NULL REFERENCES wallets(id),
     to_wallet_id UUID REFERENCES wallets(id) NOT NULL,
     amount BIGINT NOT NULL,
     currency VARCHAR(10) NOT NULL,
@@ -66,8 +66,8 @@ CREATE TABLE IF NOT EXISTS blockchain_transactions (
     blockchain VARCHAR(20) NOT NULL,
     from_address VARCHAR(255) NOT NULL,
     to_address VARCHAR(255) NOT NULL,
-    amount DECIMAL(20,8) NOT NULL,
-    fee DECIMAL(20,8),
+    amount BIGINT NOT NULL,
+    fee BIGINT,
     tx_hash VARCHAR(255),
     block_number BIGINT,
     status VARCHAR(20) DEFAULT 'PENDING',
@@ -104,3 +104,4 @@ CREATE INDEX IF NOT EXISTS idx_blockchain_tx_hash ON blockchain_transactions(tx_
 CREATE INDEX IF NOT EXISTS idx_wallet_user_currency ON wallets(user_id, currency);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_user ON audit_logs(user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_entity ON audit_logs(entity_type, entity_id);
+CREATE INDEX CONCURRENTLY idx_blockchain_wallets_address ON wallets(public_key);

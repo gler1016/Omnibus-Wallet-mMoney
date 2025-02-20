@@ -7,7 +7,7 @@ use uuid::Uuid;
 #[allow(non_snake_case)]
 pub struct Transaction {
     pub id: Uuid,
-    pub from_wallet_id: Uuid,
+    pub from_wallet_id: Option<Uuid>,
     pub to_wallet_id: Uuid,
     pub amount: i64,
     pub currency: String,
@@ -77,7 +77,7 @@ pub struct AuditLog {
 
 impl Transaction {
     pub fn new(
-        from_wallet_id: Uuid,
+        from_wallet_id: Option<Uuid>,
         to_wallet_id: Uuid,
         amount: i64,
         currency: String,
@@ -169,13 +169,4 @@ impl AuditLog {
             created_at: Some(Utc::now()),
         }
     }
-}
-
-#[derive(Debug, Deserialize, Serialize)]
-pub struct TokenTransfer {
-    pub mint: String,
-    pub from: String,
-    pub to: String,
-    pub amount: String,
-    pub timestamp: DateTime<Utc>,
 }
