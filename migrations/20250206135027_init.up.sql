@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS blockchain_wallets (
     key_index INTEGER NOT NULL,
     is_active BOOLEAN DEFAULT true NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    reconciled_signature VARCHAR(255),
     UNIQUE(blockchain, public_key)
 );
 

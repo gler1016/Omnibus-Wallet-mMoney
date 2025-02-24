@@ -86,8 +86,8 @@ impl WalletService {
         let blockchain_wallet = sqlx::query_as!(
         BlockchainWallet,
         r#"
-        INSERT INTO blockchain_wallets (id, omnibus_wallet_id, blockchain, public_key, private_key_encrypted, key_index, is_active, created_at)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        INSERT INTO blockchain_wallets (id, omnibus_wallet_id, blockchain, public_key, private_key_encrypted, key_index, reconciled_signature, is_active, created_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         RETURNING *
         "#,
         blockchain_wallet.id,
@@ -96,6 +96,7 @@ impl WalletService {
         blockchain_wallet.public_key,
         blockchain_wallet.private_key_encrypted,
         blockchain_wallet.key_index,
+        blockchain_wallet.reconciled_signature,
         blockchain_wallet.is_active,
         blockchain_wallet.created_at,
     )

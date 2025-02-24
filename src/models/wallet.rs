@@ -43,6 +43,7 @@ pub struct BlockchainWallet {
     pub public_key: String,
     pub private_key_encrypted: Option<String>,
     pub key_index: i32,
+    pub reconciled_signature: Option<String>,
     pub is_active: bool,
     #[serde(rename = "createdAt")]
     pub created_at: Option<DateTime<Utc>>,
@@ -78,6 +79,7 @@ impl BlockchainWallet {
             public_key,
             private_key_encrypted,
             key_index,
+            reconciled_signature: None,
             is_active: true,
             created_at: Some(Utc::now()),
         }
