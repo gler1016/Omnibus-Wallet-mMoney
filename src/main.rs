@@ -6,44 +6,57 @@ mod models;
 mod schema;
 mod services;
 mod utils;
+
 use axum::{
     routing::{get, post, put},
     Router,
 };
-use handlers::{
-    create_transaction, create_user_wallet, create_wallet, delete_blockchain_wallet, delete_wallet,
-    get_balance, get_blockchain_balance, get_blockchain_wallet, get_user_blockchain_wallet,
-    get_user_wallets, get_wallet, get_wallet_transactions, list_blockchain_wallets, list_wallets,
-    update_user_balance, AppState,
-};
-
 use config::Config;
 use db::{create_pool, init_db};
 use dotenvy::dotenv;
+use handlers::AppState;
 use services::{BlockchainService, TransactionService, UserService, WalletService};
 use solana_client::rpc_client::RpcClient;
 use std::sync::Arc;
 use tokio;
-use tracing::{info, Level};
-use tracing_subscriber;
+use tokio::signal;
+use tracing::info;
+use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenv().ok();
-    tracing_subscriber::fmt()
-        .with_max_level(Level::DEBUG)
+    tracing_subscriber::registry()
+        .with(
+            fmt::layer()
+                .with_ansi(true)
+                .with_writer(std::io::stdout)
+                .with_timer(fmt::time::uptime())
+                .with_span_events(fmt::format::FmtSpan::CLOSE)
+                .pretty(),
+        )
+        .with(EnvFilter::from_default_env())
         .init();
+
+    info!("Starting application...");
 
     let config = Config::init();
     info!("Loaded configuration");
 
     let db_pool = create_pool(&config.database_url).await?;
+    info!("Connected to database");
 
     // Initialize Solana RPC client (default to devnet)
     let rpc_client = Arc::new(RpcClient::new(&config.blockchain_config.solana_rpc_url));
+    info!(
+        "Connected to Solana RPC at {}",
+        config.blockchain_config.solana_rpc_url
+    );
 
     init_db(&db_pool).await?;
+    info!("Database initialized");
 
+    // Services need to be wrapped in Arc for thread-safe sharing
     let wallet_service = Arc::new(WalletService::new(db_pool.clone()));
     let blockchain_service = Arc::new(BlockchainService::new(
         &config.blockchain_config.solana_rpc_url,
@@ -62,37 +75,43 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let app = Router::new()
-        //WALLET ROUTES
-        .route("/wallets", get(list_wallets).post(create_wallet))
+        // WALLET ROUTES
+        .route(
+            "/wallets",
+            get(handlers::list_wallets).post(handlers::create_wallet),
+        )
         .route(
             "/wallets/{wallet_id}",
-            get(get_wallet).delete(delete_wallet),
+            get(handlers::get_wallet).delete(handlers::delete_wallet),
         )
-        .route("/blockchain_wallets", get(list_blockchain_wallets))
+        .route(
+            "/blockchain_wallets",
+            get(handlers::list_blockchain_wallets),
+        )
         .route(
             "/blockchain_wallets/{id}",
-            get(get_blockchain_wallet).delete(delete_blockchain_wallet),
+            get(handlers::get_blockchain_wallet).delete(handlers::delete_blockchain_wallet),
         )
         .route(
             "/blockchain_wallets/{currency}/{address}/balances",
-            get(get_blockchain_balance),
+            get(handlers::get_blockchain_balance),
         )
-        //USER ROUTES
-        .route("/users/{user_id}/balances", get(get_balance))
+        // USER ROUTES
+        .route("/users/{user_id}/balances", get(handlers::get_balance))
         .route(
             "/users/{user_id}/wallets",
-            get(get_user_wallets)
-                .put(update_user_balance)
-                .post(create_user_wallet),
+            get(handlers::get_user_wallets)
+                .put(handlers::update_user_balance)
+                .post(handlers::create_user_wallet),
         )
         .route(
             "/users/{user_id}/blockchain_wallets/{currency}",
-            get(get_user_blockchain_wallet),
+            get(handlers::get_user_blockchain_wallet),
         )
-        .route("/transactions", post(create_transaction))
+        .route("/transactions", post(handlers::create_transaction))
         .route(
             "/transactions/wallets/{wallet_id}",
-            get(get_wallet_transactions),
+            get(handlers::get_wallet_transactions),
         )
         .with_state(app_state);
 
@@ -100,7 +119,46 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let addr = format!("0.0.0.0:{}", port);
     let listener = tokio::net::TcpListener::bind(&addr).await?;
     info!("Server is running on http://{}", addr);
-    axum::serve(listener, app.into_make_service()).await?;
 
+    // Setup graceful shutdown
+    let server = axum::serve(listener, app);
+
+    // Run the server with graceful shutdown
+    server.with_graceful_shutdown(shutdown_signal()).await?;
+
+    info!("Server shutdown complete");
     Ok(())
+}
+
+// Function that will wait for a shutdown signal
+async fn shutdown_signal() {
+    // Handle CTRL+C for all platforms
+    let ctrl_c = async {
+        signal::ctrl_c()
+            .await
+            .expect("Failed to install Ctrl+C handler");
+        info!("Received Ctrl+C, starting graceful shutdown");
+    };
+
+    #[cfg(unix)]
+    {
+        // Unix-specific signal handling
+        use signal::unix::{signal, SignalKind};
+
+        let mut sigterm =
+            signal(SignalKind::terminate()).expect("Failed to install SIGTERM handler");
+
+        tokio::select! {
+            _ = ctrl_c => {},
+            _ = sigterm.recv() => {
+                info!("Received SIGTERM, starting graceful shutdown");
+            },
+        }
+    }
+
+    #[cfg(not(unix))]
+    {
+        // For non-Unix platforms, just wait for Ctrl+C
+        ctrl_c.await;
+    }
 }

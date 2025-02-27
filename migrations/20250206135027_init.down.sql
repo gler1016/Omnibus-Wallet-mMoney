@@ -6,6 +6,7 @@ DROP INDEX IF EXISTS idx_wallet_user_currency;
 DROP INDEX IF EXISTS idx_blockchain_tx_hash;
 DROP INDEX IF EXISTS idx_transactions_to_wallet;
 DROP INDEX IF EXISTS idx_transactions_from_wallet;
+DROP INDEX IF EXISTS idx_blockchain_wallets_address;
 
 -- Drop tables in reverse order of creation to handle dependencies
 DROP TABLE IF EXISTS audit_logs;

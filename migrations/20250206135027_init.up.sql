@@ -76,6 +76,20 @@ CREATE TABLE IF NOT EXISTS blockchain_transactions (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Sweep operations
+CREATE TABLE IF NOT EXISTS sweep_operations (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    blockchain VARCHAR(20) NOT NULL,
+    from_address VARCHAR(255) NOT NULL,
+    to_address VARCHAR(255) NOT NULL,
+    amount BIGINT NOT NULL,
+    fee BIGINT,
+    tx_hash VARCHAR(255),
+    status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Balance snapshots
 CREATE TABLE IF NOT EXISTS balance_snapshots (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
