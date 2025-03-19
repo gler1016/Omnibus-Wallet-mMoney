@@ -2,17 +2,56 @@ use crate::{
     error::AppError,
     models::{BlockchainWallet, User, Wallet, WalletType},
     schema::request::{CreateUserWalletRequest, CreateWalletRequest, UpdateUserBalanceRequest},
-    utils::blockchain::generate_keypair,
 };
+use reqwest::Client;
+use reqwest::Error as ReqwestError;
+use serde::{Deserialize, Serialize};
+use solana_client::rpc_client::RpcClient;
+use solana_derivation_path::DerivationPath;
+use solana_sdk::pubkey::Pubkey;
 use sqlx::PgPool;
+use std::str::FromStr;
+use thiserror::Error;
 use uuid::Uuid;
+
+#[derive(Error, Debug)]
+pub enum KeygenError {
+    #[error("Invalid derivation path: {0}")]
+    DerivationPath(#[from] solana_derivation_path::DerivationPathError),
+    #[error("Reqwest error: {0}")]
+    ReqwestError(#[from] reqwest::Error),
+    #[error("Validation error: {0}")]
+    KeypairGeneration(String),
+    #[error("Parse Error: {0}")]
+    ResponseParse(String),
+}
+
+#[derive(Serialize)]
+struct DeriveRequest {
+    path: String,
+}
+
+#[derive(Deserialize)]
+struct DeriveAddressResponse {
+    success: bool,
+    data: KmsData,
+    error: Option<String>,
+}
+#[derive(Deserialize)]
+struct KmsData {
+    address: String,
+}
 pub struct WalletService {
     pool: PgPool,
+    kms_url: String,
 }
 
 impl WalletService {
-    pub fn new(pool: PgPool) -> Self {
-        Self { pool }
+    pub fn new(pool: PgPool, kms_url: &str) -> Self {
+        Self {
+            pool,
+            kms_url: kms_url.to_string(),
+        }
     }
 
     pub async fn create_wallet(&self, request: CreateWalletRequest) -> Result<Wallet, AppError> {
@@ -75,7 +114,8 @@ impl WalletService {
         .await
         .map_err(AppError::Database)?;
 
-        let address = generate_keypair(user.account_id, 0)
+        let address = Self::generate_address(&self, user.account_id, 0)
+            .await
             .map_err(|e| AppError::Blockchain(e.to_string()))?;
 
         // TODO: Encrypt private key before storing
@@ -86,7 +126,7 @@ impl WalletService {
         let blockchain_wallet = sqlx::query_as!(
         BlockchainWallet,
         r#"
-        INSERT INTO blockchain_wallets (id, omnibus_wallet_id, blockchain, public_key, private_key_encrypted, key_index, reconciled_signature, is_active, created_at)
+        INSERT INTO blockchain_wallets (id, omnibus_wallet_id, blockchain, public_key, private_key_encrypted, key_index, token_account_last_signatures, is_active, created_at)
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         RETURNING *
         "#,
@@ -96,7 +136,7 @@ impl WalletService {
         blockchain_wallet.public_key,
         blockchain_wallet.private_key_encrypted,
         blockchain_wallet.key_index,
-        blockchain_wallet.reconciled_signature,
+        blockchain_wallet.token_account_last_signatures,
         blockchain_wallet.is_active,
         blockchain_wallet.created_at,
     )
@@ -241,5 +281,42 @@ impl WalletService {
         }
 
         Ok("Blockchain Wallet deleted succesfully.")
+    }
+
+    pub async fn generate_address(&self, account: i32, index: u32) -> Result<String, KeygenError> {
+        // Solana BIP-44 path: m/44'/501'/account_index'/0'
+        let derivation_path = format!("m/44'/501'/{}'/0'/{}'", account, index);
+
+        println!("Using derivation path: {}", derivation_path);
+
+        // Create the request payload
+        let request = DeriveRequest {
+            path: derivation_path,
+        };
+
+        // Make the HTTP request to the derivation service
+        let client = Client::new();
+        let response = client
+            .post(format!("{}/derive-address", &self.kms_url))
+            .json(&request)
+            .send()
+            .await?;
+
+        // Parse the response
+        if response.status().is_success() {
+            println!("{:?}", response);
+            let derive_response = response
+                .json::<DeriveAddressResponse>()
+                .await
+                .map_err(|e| KeygenError::ResponseParse(e.to_string()))?;
+
+            // Return the base58-encoded Solana public key
+            Ok(derive_response.data.address)
+        } else {
+            Err(KeygenError::KeypairGeneration(format!(
+                "Service returned error status: {}",
+                response.status()
+            )))
+        }
     }
 }

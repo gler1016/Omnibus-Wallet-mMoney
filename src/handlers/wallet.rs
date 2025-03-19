@@ -4,7 +4,6 @@ use crate::{
     error::AppError,
     models::{BlockchainWallet, Wallet},
     schema::request::CreateWalletRequest,
-    utils::blockchain::generate_keypair,
 };
 use axum::{
     extract::{Path, State},

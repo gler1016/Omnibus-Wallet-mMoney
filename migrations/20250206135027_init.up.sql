@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS blockchain_wallets (
     key_index INTEGER NOT NULL,
     is_active BOOLEAN DEFAULT true NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    reconciled_signature VARCHAR(255),
+    token_account_last_signatures JSONB DEFAULT '{}'::jsonb;
     UNIQUE(blockchain, public_key)
 );
 
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     from_wallet_id UUID NULL REFERENCES wallets(id),
     to_wallet_id UUID REFERENCES NULL wallets(id),
     amount BIGINT NOT NULL,
-    currency VARCHAR(10) NOT NULL,
+    currency VARCHAR(44) NOT NULL,
     transaction_type VARCHAR(20) NOT NULL,
     status VARCHAR(20) DEFAULT 'PENDING' NOT NULL,
     reference_id VARCHAR(255),

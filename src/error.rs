@@ -39,6 +39,7 @@ pub enum AppError {
     Parse(String),
 }
 pub type Result<T> = std::result::Result<T, AppError>;
+
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
         let (status, error_message) = match self {

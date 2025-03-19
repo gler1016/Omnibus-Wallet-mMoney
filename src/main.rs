@@ -57,7 +57,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!("Database initialized");
 
     // Services need to be wrapped in Arc for thread-safe sharing
-    let wallet_service = Arc::new(WalletService::new(db_pool.clone()));
+    let wallet_service = Arc::new(WalletService::new(db_pool.clone(), &config.kms_url));
     let blockchain_service = Arc::new(BlockchainService::new(
         &config.blockchain_config.solana_rpc_url,
     ));

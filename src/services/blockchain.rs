@@ -1,7 +1,9 @@
-use crate::{error::AppError, models::BlockchainWallet, utils::blockchain::generate_keypair};
+use crate::{error::AppError, models::BlockchainWallet};
+use serde::{Deserialize, Serialize};
 use solana_client::rpc_client::RpcClient;
 use solana_sdk::pubkey::Pubkey;
 use std::str::FromStr;
+use thiserror::Error;
 use uuid::Uuid;
 
 pub struct BlockchainService {
