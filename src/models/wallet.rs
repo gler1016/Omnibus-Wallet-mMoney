@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use serde_json::Value as JsonValue;
 use sqlx::FromRow;
 use uuid::Uuid;
 
@@ -43,7 +44,7 @@ pub struct BlockchainWallet {
     pub public_key: String,
     pub private_key_encrypted: Option<String>,
     pub key_index: i32,
-    pub token_account_last_signatures: Option<String>,
+    pub token_account_last_signatures: Option<JsonValue>,
     pub is_active: bool,
     #[serde(rename = "createdAt")]
     pub created_at: Option<DateTime<Utc>>,

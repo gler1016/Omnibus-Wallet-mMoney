@@ -1,3 +1,4 @@
+// Import project modules
 mod config;
 mod db;
 mod error;
@@ -7,6 +8,7 @@ mod schema;
 mod services;
 mod utils;
 
+// Import external dependencies
 use axum::{
     routing::{get, post, put},
     Router,
@@ -23,9 +25,15 @@ use tokio::signal;
 use tracing::info;
 use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
+/// Application entry point
+/// Sets up logging, configuration, database connection, services, and API routes
+/// Manages graceful shutdown on termination signals
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Load environment variables from .env file
     dotenv().ok();
+
+    // Initialize structured logging with pretty formatting and ANSI colors
     tracing_subscriber::registry()
         .with(
             fmt::layer()
@@ -40,9 +48,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!("Starting application...");
 
+    // Load application configuration from environment variables
     let config = Config::init();
     info!("Loaded configuration");
 
+    // Connect to PostgreSQL database
     let db_pool = create_pool(&config.database_url).await?;
     info!("Connected to database");
 
@@ -53,10 +63,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         config.blockchain_config.solana_rpc_url
     );
 
+    // Initialize database schema if needed
     init_db(&db_pool).await?;
     info!("Database initialized");
 
-    // Services need to be wrapped in Arc for thread-safe sharing
+    // Initialize services with thread-safe sharing using Arc
     let wallet_service = Arc::new(WalletService::new(db_pool.clone(), &config.kms_url));
     let blockchain_service = Arc::new(BlockchainService::new(
         &config.blockchain_config.solana_rpc_url,
@@ -64,6 +75,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let transaction_service = Arc::new(TransactionService::new(db_pool.clone()));
     let user_service = Arc::new(UserService::new(db_pool.clone()));
 
+    // Create application state to share across handlers
     let app_state = AppState {
         pool: Arc::new(db_pool),
         config: Arc::new(config.clone()),
@@ -74,6 +86,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         user_service,
     };
 
+    // Define API routes
     let app = Router::new()
         // WALLET ROUTES
         .route(
@@ -115,12 +128,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .with_state(app_state);
 
+    // Configure HTTP server
     let port = &config.port;
     let addr = format!("0.0.0.0:{}", port);
     let listener = tokio::net::TcpListener::bind(&addr).await?;
     info!("Server is running on http://{}", addr);
 
-    // Setup graceful shutdown
+    // Setup HTTP server with graceful shutdown
     let server = axum::serve(listener, app);
 
     // Run the server with graceful shutdown
@@ -130,7 +144,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-// Function that will wait for a shutdown signal
+/// Waits for OS signals to initiate graceful shutdown
+/// Handles CTRL+C for all platforms and SIGTERM for Unix platforms
 async fn shutdown_signal() {
     // Handle CTRL+C for all platforms
     let ctrl_c = async {
