@@ -104,17 +104,6 @@
      y="0"
      style="stroke-width:1.04881" />
   <!-- External Services -->
-  <rect
-     x="50"
-     y="40"
-     width="160"
-     height="60"
-     rx="10"
-     fill="#b5e8f7"
-     stroke="#333333"
-     stroke-width="2"
-     filter="url(#shadow)"
-     id="rect10" />
   <text
      x="187.67879"
      y="218.0459"
