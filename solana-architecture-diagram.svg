@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 800 660"
+   version="1.1"
+   id="svg100"
+   sodipodi:docname="solana-architecture-diagram.svg"
+   width="800"
+   height="660"
+   inkscape:version="1.2.1 (9c6d41e, 2022-07-14)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview102"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.78666667"
+     inkscape:cx="418.22034"
+     inkscape:cy="306.99153"
+     inkscape:window-width="1309"
+     inkscape:window-height="691"
+     inkscape:window-x="0"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg100" />
+  <!-- Styles -->
+  <defs
+     id="defs6">
+    <marker
+       id="arrowhead"
+       markerWidth="10"
+       markerHeight="7"
+       refX="0"
+       refY="3.5"
+       orient="auto">
+      <polygon
+         points="0,7 0,0 10,3.5 "
+         fill="#000000"
+         id="polygon2" />
+    </marker>
+    <filter
+       id="shadow"
+       x="-0.00625"
+       y="-0.016666667"
+       width="1.0125"
+       height="1.0333333">
+      <feDropShadow
+         dx="2"
+         dy="2"
+         stdDeviation="2"
+         flood-opacity="0.3" />
+    </filter>
+    <marker
+       id="arrowhead-8"
+       markerWidth="10"
+       markerHeight="7"
+       refX="0"
+       refY="3.5"
+       orient="auto">
+      <polygon
+         points="0,0 10,3.5 0,7 "
+         fill="#000000"
+         id="polygon2-2" />
+    </marker>
+    <marker
+       id="arrowhead-5"
+       markerWidth="10"
+       markerHeight="7"
+       refX="0"
+       refY="3.5"
+       orient="auto">
+      <polygon
+         points="0,0 10,3.5 0,7 "
+         fill="#000000"
+         id="polygon2-8" />
+    </marker>
+    <marker
+       id="arrowhead-0"
+       markerWidth="10"
+       markerHeight="7"
+       refX="0"
+       refY="3.5"
+       orient="auto">
+      <polygon
+         points="0,0 10,3.5 0,7 "
+         fill="#000000"
+         id="polygon2-6" />
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect
+     width="800"
+     height="660"
+     fill="#f8f9fa"
+     id="rect8"
+     x="0"
+     y="0"
+     style="stroke-width:1.04881" />
+  <!-- External Services -->
+  <rect
+     x="50"
+     y="40"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#b5e8f7"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect10" />
+  <text
+     x="187.67879"
+     y="218.0459"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text12-2">Solana Helius RPC</text>
+  <!-- WebSocket Listener -->
+  <rect
+     x="100"
+     y="88"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#f0ad4e"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect16" />
+  <text
+     x="180"
+     y="123"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text18">WebSocket Listener</text>
+  <!-- RabbitMQ -->
+  <rect
+     x="350"
+     y="88"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#ff8c94"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect20" />
+  <text
+     x="430"
+     y="123"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text22">RabbitMQ</text>
+  <!-- Consumer -->
+  <rect
+     x="350"
+     y="188"
+     width="160"
+     height="80"
+     rx="10"
+     fill="#b5ead7"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect24" />
+  <text
+     x="430"
+     y="218"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text26">Consumer</text>
+  <text
+     x="430"
+     y="238"
+     font-family="Arial"
+     font-size="12px"
+     text-anchor="middle"
+     id="text28">+ Reconciliation</text>
+  <text
+     x="430"
+     y="258"
+     font-family="Arial"
+     font-size="12px"
+     text-anchor="middle"
+     id="text30">Component</text>
+  <!-- PostgreSQL DB -->
+  <rect
+     x="350"
+     y="318"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#c7ceea"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect32" />
+  <text
+     x="430"
+     y="353"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text34">PostgreSQL DB</text>
+  <!-- Sweeper -->
+  <rect
+     x="100"
+     y="318"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#ffdac1"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect36" />
+  <text
+     x="180"
+     y="353"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text38">Sweeper</text>
+  <!-- Omniwallet Service -->
+  <rect
+     x="600"
+     y="318"
+     width="160"
+     height="60"
+     rx="10"
+     fill="#e2f0cb"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect40" />
+  <text
+     x="680"
+     y="353"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text42">Omniwallet Service</text>
+  <text
+     x="680"
+     y="368"
+     font-family="Arial"
+     font-size="10px"
+     text-anchor="middle"
+     id="text44">(CRUD REST API)</text>
+  <!-- Key Signer Service -->
+  <rect
+     x="350"
+     y="428"
+     width="160"
+     height="70"
+     rx="10"
+     fill="#fcc2ff"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect46" />
+  <text
+     x="430"
+     y="458"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text48">Key Signer Service</text>
+  <text
+     x="430"
+     y="476"
+     font-family="Arial"
+     font-size="10px"
+     text-anchor="middle"
+     id="text50">(AWS KMS + Nitro Enclaves)</text>
+  <!-- Parent API Service -->
+  <rect
+     x="350"
+     y="518"
+     width="160"
+     height="70"
+     rx="10"
+     fill="#a2d2ff"
+     stroke="#333333"
+     stroke-width="2"
+     filter="url(#shadow)"
+     id="rect52" />
+  <text
+     x="430"
+     y="551"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text54">Parent API Service</text>
+  <text
+     x="680.33838"
+     y="552.81494"
+     font-family="Arial"
+     font-size="14px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text54-1"><tspan
+       sodipodi:role="line"
+       id="tspan1381"
+       x="680.33838"
+       y="552.81494">AWS KMS Service</tspan><tspan
+       sodipodi:role="line"
+       id="tspan1383"
+       x="680.33838"
+       y="570.31494" /></text>
+  <text
+     x="430"
+     y="569"
+     font-family="Arial"
+     font-size="10px"
+     text-anchor="middle"
+     id="text56">(Proxy)</text>
+  <!-- Connections -->
+  <!-- Solana to WebSocket Listener -->
+  <line
+     x1="179.56093"
+     y1="196.99725"
+     x2="180.18817"
+     y2="147.00116"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line58" />
+  <!-- WebSocket Listener to RabbitMQ -->
+  <line
+     x1="260"
+     y1="118"
+     x2="350"
+     y2="118"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line60" />
+  <line
+     x1="179.78191"
+     y1="336.83749"
+     x2="179.99998"
+     y2="267.29129"
+     stroke="#333333"
+     stroke-width="2.16368"
+     marker-end="url(#arrowhead-5)"
+     id="line60-3"
+     style="marker-end:url(#arrowhead-5)" />
+  <line
+     x1="498.38983"
+     y1="546.80762"
+     x2="588.38983"
+     y2="546.80762"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead-8)"
+     id="line60-9"
+     style="marker-end:url(#arrowhead-8)" />
+  <!-- RabbitMQ to Consumer -->
+  <line
+     x1="430"
+     y1="148"
+     x2="430"
+     y2="188"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line62" />
+  <!-- Consumer to PostgreSQL -->
+  <line
+     x1="430"
+     y1="268"
+     x2="430"
+     y2="318"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line64" />
+  <!-- Sweeper to PostgreSQL -->
+  <line
+     x1="260"
+     y1="348"
+     x2="350"
+     y2="348"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line66" />
+  <line
+     x1="195"
+     y1="378"
+     x2="195"
+     y2="438"
+     stroke="#333333"
+     stroke-width="2"
+     id="line68" />
+  <line
+     x1="195"
+     y1="438"
+     x2="350"
+     y2="438"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line70" />
+  <!-- Omniwallet to PostgreSQL -->
+  <line
+     x1="600"
+     y1="348"
+     x2="510"
+     y2="348"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line72" />
+  <line
+     x1="385.93219"
+     y1="209.42935"
+     x2="295.93219"
+     y2="209.42935"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead-0)"
+     id="line72-2"
+     style="marker-end:url(#arrowhead-0)" />
+  <line
+     x1="665"
+     y1="378"
+     x2="665"
+     y2="438"
+     stroke="#333333"
+     stroke-width="2"
+     id="line74" />
+  <line
+     x1="665"
+     y1="438"
+     x2="510"
+     y2="438"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line76" />
+  <!-- Key Signer to Parent API -->
+  <line
+     x1="430"
+     y1="498"
+     x2="430"
+     y2="518"
+     stroke="#333333"
+     stroke-width="2"
+     marker-end="url(#arrowhead)"
+     id="line78" />
+  <!-- Labels -->
+  <text
+     x="63.597961"
+     y="144.80664"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text80">Listens to transactions</text>
+  <text
+     x="93.597961"
+     y="284.23535"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text80-8">transaction info</text>
+  <text
+     x="281.18896"
+     y="232.9917"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text80-8-3">transaction info</text>
+  <text
+     x="254.40678"
+     y="144.80664"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text82">Publishes messages</text>
+  <text
+     x="440"
+     y="173"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text84">Consumes messages</text>
+  <text
+     x="440"
+     y="298"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text86">Stores data</text>
+  <text
+     x="230.35156"
+     y="324.1582"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text88">Periodically checks</text>
+  <text
+     x="206.69492"
+     y="364.30127"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text90">Moves funds to omnibus wallet</text>
+  <text
+     x="640.7865"
+     y="315.99805"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text92">CRUD operations</text>
+  <text
+     x="679.52673"
+     y="440.64648"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text92-8">Generate addresses</text>
+  <text
+     x="99.385986"
+     y="410.58789"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text94">Signs transactions</text>
+  <text
+     x="450"
+     y="508"
+     font-family="Arial"
+     font-size="10px"
+     fill="#666666"
+     id="text96">Secure signing</text>
+  <!-- Title -->
+  <text
+     x="400"
+     y="25"
+     font-family="Arial"
+     font-size="20px"
+     text-anchor="middle"
+     font-weight="bold"
+     id="text98">Solana Wallet System Architecture</text>
+</svg>
