@@ -13,7 +13,6 @@ This service provides a comprehensive API for managing cryptocurrency wallets, h
 - **Transaction Processing**: Create and track financial transactions between wallets
 - **Blockchain Integration**: Interact with Solana blockchain for balance checking and wallet creation
 - **Balance Reconciliation**: Track and reconcile on-chain and off-chain balances
-- **Secure Key Management**: Integration with an external KMS for key derivation and management
 
 ## Technology Stack
 
